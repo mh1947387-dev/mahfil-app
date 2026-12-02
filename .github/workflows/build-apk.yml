@@ -25,14 +25,13 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
-          MAPS_API_KEY: ${{ secrets.MAPS_API_KEY }}
+      
         run: |
-          for v in SUPABASE_URL SUPABASE_ANON_KEY MAPS_API_KEY; do
+         for v in SUPABASE_URL SUPABASE_ANON_KEY; do
             if [ -z "${!v}" ]; then echo "Missing secret: $v"; exit 1; fi
           done
 
-      - name: Create Android project and add Maps key
-        run: python3 tool/setup_platforms.py "${{ secrets.MAPS_API_KEY }}"
+
 
       - name: Write env.json
         env:
